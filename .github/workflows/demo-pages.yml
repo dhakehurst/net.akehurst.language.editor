@@ -33,9 +33,10 @@ jobs:
         # SONATYPE_PASSWORD is only read by the publishing conventions; nothing is signed or published here
         run: ./gradlew -PSONATYPE_PASSWORD=unused :agl-editor-demo:wasmJsBrowserDistribution
       - uses: actions/configure-pages@v5
+      # the root build script relocates build dirs to .gradle-build/<project>
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: net.akehurst.language.editor/agl-editor-demo/build/dist/wasmJs/productionExecutable
+          path: net.akehurst.language.editor/.gradle-build/agl-editor-demo/dist/wasmJs/productionExecutable
 
   deploy:
     needs: build
