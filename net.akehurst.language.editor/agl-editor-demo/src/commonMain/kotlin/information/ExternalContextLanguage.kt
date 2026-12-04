@@ -19,7 +19,6 @@ package net.akehurst.language.editor.demo.information
 import net.akehurst.language.agl.Agl
 import net.akehurst.language.agl.processor.ProcessResultDefault
 import net.akehurst.language.agl.simple.SentenceContextAny
-import net.akehurst.language.agl.simple.NULL_SENTENCE_IDENTIFIER
 import net.akehurst.language.agl.simple.contextAsmSimple
 import net.akehurst.language.agl.syntaxAnalyser.SyntaxAnalyserByMethodRegistrationAbstract
 import net.akehurst.language.api.processor.LanguageProcessor
@@ -66,7 +65,7 @@ object ExternalContextLanguage {
 
 class ExternalContextSyntaxAnalyser : SyntaxAnalyserByMethodRegistrationAbstract<SentenceContextAny>() {
     override fun registerHandlers() {
-        register(this::sentenceContext)
+        register(this::context)
         register(this::item)
         register(this::scope)
         register(this::referableName)
@@ -75,10 +74,10 @@ class ExternalContextSyntaxAnalyser : SyntaxAnalyserByMethodRegistrationAbstract
     }
 
     // context = item* ;
-    private fun sentenceContext(target: SpptDataNodeInfo, children: List<Any?>, sentence: Sentence): SentenceContext {
+    private fun context(target: SpptDataNodeInfo, children: List<Any?>, sentence: Sentence): SentenceContext {
         val ctx = contextAsmSimple {  }
         val itemList = children as List<(Scope) -> Unit>
-        itemList.forEach { it.invoke(ctx.scopeForSentence[NULL_SENTENCE_IDENTIFIER]!!) }
+        itemList.forEach { it.invoke(ctx.getOrCreateScopeForSentence(null)) }
         return ctx
     }
 

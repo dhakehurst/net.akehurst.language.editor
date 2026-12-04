@@ -30,6 +30,10 @@ import net.akehurst.language.api.semanticAnalyser.SentenceContext
 import net.akehurst.language.asm.api.Asm
 import net.akehurst.language.editor.demo.information.ExternalContextLanguage
 import net.akehurst.language.grammar.processor.AglGrammarSemanticAnalyser
+import net.akehurst.language.agl.semanticAnalyser.contextFromTypesDomain
+import net.akehurst.language.asmTransform.asm.AsmTransformDomainDefault
+import net.akehurst.language.grammar.api.GrammarDomain
+import net.akehurst.language.grammar.processor.contextFromGrammar
 import java.io.File
 import kotlin.test.Test
 
@@ -39,7 +43,8 @@ import kotlin.test.Test
  */
 class test_examples {
 
-    private val dir = File("src/commonMain/composeResources/files/examples")
+    // the generated resources: demo files plus files copied from the AGL language-repository (task demoResources)
+    private val dir = File("../.gradle-build/agl-editor-demo/generated/demoResources/files/examples")
     private fun String?.blankAsNull(): String? = this?.takeIf { it.isNotBlank() }
     private fun read(eg: String, file: String) = File(dir, "$eg/$file").takeIf { it.exists() }?.readText()
 
@@ -58,6 +63,24 @@ class test_examples {
                 continue
             }
             try {
+                // each definition part on its own, as the demo's definition editors process it
+                val agl = Agl.registry.agl
+                val grmRes = agl.grammar.processor!!.process(grammar, Agl.options { semanticAnalysis { sentenceContext(contextFromRegistryGrammars(Agl.registry)) } })
+                fun part(name: String, errs: List<Any>) { if (errs.isNotEmpty()) sb.appendLine("  PART $name: ${errs.size} errors: ${errs.take(3)}") }
+                part("grammar", grmRes.allIssues.errors.toList())
+                val gd = grmRes.asm as GrammarDomain?
+                val td = gd?.let { AsmTransformDomainDefault.fromGrammarDomain(it).asm?.typesDomain }
+                read(eg, "types.agl-typ").blankAsNull()?.let { part("types", agl.types.processor!!.process(it).allIssues.errors.toList()) }
+                read(eg, "asmTransform.agl-trf").blankAsNull()?.let { part("asmTransform", agl.asmTransform.processor!!.process(it).allIssues.errors.toList()) }
+                read(eg, "references.agl-ref").blankAsNull()?.let { t ->
+                    part("references", agl.crossReference.processor!!.process(t, Agl.options { semanticAnalysis { td?.let { sentenceContext(contextFromTypesDomain(it)) } } }).allIssues.errors.toList())
+                }
+                read(eg, "style.agl-sty").blankAsNull()?.let { t ->
+                    part("style", agl.style.processor!!.process(t, Agl.options { semanticAnalysis { gd?.let { sentenceContext(contextFromGrammar(it)) } } }).allIssues.errors.toList())
+                }
+                read(eg, "format.agl-fmt").blankAsNull()?.let { t ->
+                    part("format", agl.format.processor!!.process(t, Agl.options { semanticAnalysis { td?.let { sentenceContext(contextFromTypesDomain(it)) } } }).allIssues.errors.toList())
+                }
                 val ld = Agl.registry.register<Asm, SentenceContext>(
                     identity = LanguageIdentity("test-$i"),
                     buildForDefaultGoal = false,
