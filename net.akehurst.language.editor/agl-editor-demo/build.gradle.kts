@@ -81,6 +81,8 @@ val languageRepositoryDir = aglRepoDir.resolve("net.akehurst.language/language-r
 val examplesFromLanguageRepository = mapOf(
     "ANSI_C" to ("ansiC/version_11" to mapOf("grammar.agl-grm" to "grammar.agl-grm", "style.agl-sty" to "style.agl-sty")),
     "GraphvizDot" to ("dot/version_9.0.0" to mapOf("grammar.agl-grm" to "grammar.agl-grm")),
+    // TODO dhakehurst/net.akehurst.language#72: on the next agl release use Java/version_8/languages/aglModular
+    "Java8" to ("Java/version_8/languages/aglSpec" to mapOf("grammar.agl-grm" to "grammar.agl-grm")),
     "KerML_2_Agl" to ("KerML/v1.1_2026-09/languages/agl" to mapOf("grammar.agl-grm" to "grammar.agl-grm", "references.agl-ref" to "references.agl-ref", "style.agl-sty" to "style.agl-sty")),
     "KerML_2_Std" to ("KerML/v1.1_2026-09/languages/standard" to mapOf("grammar.agl-grm" to "grammar.agl-grm", "style.agl-sty" to "style.agl-sty")),
     "MScript" to ("MScript/version_" to mapOf("grammar.agl-grm" to "grammar.agl-grm")),

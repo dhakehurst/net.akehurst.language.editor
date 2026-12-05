@@ -1,53 +1,33 @@
 namespace net.akehurst.language.java8
 
-styles Base {
+styles Java8AglSpec {
 
     $$ "'(\'|[^'])+'" {
       foreground: purple;
       font-weight: bold;
     }
 
-
     IDENTIFIER {
       foreground: blue;
       font-style: italic;
     }
+
     '{', '}' {
       foreground: darkgreen;
     }
-}
 
-styles Literals {
-    Literal {
+    INTEGER_LITERAL, FLOATING_POINT_LITERAL, BOOLEAN_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, NULL_LITERAL {
       foreground: darkblue;
       font-weight: bold;
     }
 
-}
-
-styles Expressions {
-
-    'class' {
-      foreground: purple;
-      font-weight: bold;
-    }
-
-}
-
-styles Classes {
-
-    CLASS_MODIFIER, FIELD_MODIFIER, METHOD_MODIFIER, CONSTRUCTOR_MODIFIER, INTERFACE_MODIFIER {
+    ClassModifier, FieldModifier, MethodModifier, ConstructorModifier, InterfaceModifier, ConstantModifier, InterfaceMethodModifier {
       foreground: darkred;
       font-weight: bold;
     }
 
-}
-
-styles Interfaces {
-
-    INTERFACE_MODIFIER {
-      foreground: darkred;
-      font-weight: bold;
+    COMMENT_SINGLE_LINE, COMMENT_MULTI_LINE {
+      foreground: grey;
+      font-style: italic;
     }
-
 }
