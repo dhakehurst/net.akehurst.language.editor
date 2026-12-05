@@ -18,3 +18,9 @@ It targets JVM desktop and wasmJs (browser). From `net.akehurst.language.editor`
 
 - desktop: `./gradlew :agl-editor-demo:run`
 - browser: `./gradlew :agl-editor-demo:wasmJsBrowserDevelopmentRun`
+
+Many of the demo's examples are languages from the AGL `language-repository`. They are not copied into this repository:
+the build copies them from a checkout of [net.akehurst.language](https://github.com/dhakehurst/net.akehurst.language)
+at the tag of the AGL version used (`v<nal-agl>` from `gradle/libs.versions.toml`).
+By default the checkout is a sibling of this repository (`../net.akehurst.language`); give another one with `-PaglRepoDir=<path>`.
+The mapping from examples to repository files is in `agl-editor-demo/build.gradle.kts`.

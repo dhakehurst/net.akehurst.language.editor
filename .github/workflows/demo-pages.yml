@@ -24,6 +24,16 @@ jobs:
         working-directory: net.akehurst.language.editor
     steps:
       - uses: actions/checkout@v5
+      - name: Find AGL version
+        id: agl
+        run: echo "version=$(sed -n 's/^nal-agl *= *"\(.*\)"/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+      # example files are copied from the AGL language-repository of the released AGL version the demo uses
+      - uses: actions/checkout@v5
+        with:
+          repository: dhakehurst/net.akehurst.language
+          ref: v${{ steps.agl.outputs.version }}
+          path: agl
+          sparse-checkout: net.akehurst.language/language-repository/languages
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -31,7 +41,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Build demo (wasmJs production)
         # SONATYPE_PASSWORD is only read by the publishing conventions; nothing is signed or published here
-        run: ./gradlew -PSONATYPE_PASSWORD=unused :agl-editor-demo:wasmJsBrowserDistribution
+        run: ./gradlew -PSONATYPE_PASSWORD=unused -PaglRepoDir=../agl :agl-editor-demo:wasmJsBrowserDistribution
       - uses: actions/configure-pages@v5
       # the root build script relocates build dirs to .gradle-build/<project>
       - uses: actions/upload-pages-artifact@v5

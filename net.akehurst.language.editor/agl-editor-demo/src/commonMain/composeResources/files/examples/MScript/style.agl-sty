@@ -1,13 +1,16 @@
-NAME {
-  foreground: red;
-  font-weight: bold;
-}
-SINGLE_LINE_COMMENT {
-  foreground: green;
-}
-MULTI_LINE_COMMENT {
-  foreground: grey;
-}
-matrix {
-    foreground: blue;
+namespace com.yakindu.modelviewer.parser
+styles MScript {
+    NAME {
+        foreground: red;
+        font-weight: bold;
+    }
+    SINGLE_LINE_COMMENT {
+        foreground: green;
+    }
+    MULTI_LINE_COMMENT {
+        foreground: grey;
+    }
+    matrix {
+        foreground: blue;
+    }
 }
