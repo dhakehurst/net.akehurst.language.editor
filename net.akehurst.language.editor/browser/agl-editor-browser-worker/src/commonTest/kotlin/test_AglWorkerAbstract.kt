@@ -206,7 +206,7 @@ class test_AglWorkerAbstract {
                 MessageParseResult(EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.RECEIVED, "Start", emptyList(), null),
                 MessageParseResult(
                     EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.FAILURE, "Parse Failed", listOf(
-                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at: ^", setOf("'a'"))
+                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at end of text: ^", setOf("'a'"))
                     ), null
                 )
             ), sut.sent
@@ -629,7 +629,7 @@ class test_AglWorkerAbstract {
                 MessageParseResult(EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.RECEIVED, "Start", emptyList(), null),
                 MessageParseResult(
                     EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.FAILURE, "Parse Failed", listOf(
-                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at: ^", setOf("'a'"))
+                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at end of text: ^", setOf("'a'"))
                     ), null
                 )
             ), sut.sent

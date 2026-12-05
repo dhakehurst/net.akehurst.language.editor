@@ -103,10 +103,10 @@ class test_AglWorkerSerialisation {
                 data("ADatType")
                 data("BDatType") {
                     supertypes("ADatType")
-                    propertyPrimitiveType("propPrim", "String", false, 0)
-                    propertyListTypeOf("propList", "String", false, 1)
-                    propertyUnionTypeOf("propUnnamedType", "", false, 2)
-                    propertyTupleType("tt", false, 3) {
+                    propertyPrimitiveType("propPrim", "String", false)
+                    propertyListTypeOf("propList", "String", false)
+                    propertyUnionTypeOf("propUnnamedType", "", false)
+                    propertyTupleType("tt", false) {
                         typeRef("a", "String", false)
                     }
                 }
@@ -237,8 +237,8 @@ class test_AglWorkerSerialisation {
                 data("Root")
                 data("Elem1")
                 data("Elem2") {
-                    propertyPrimitiveType("id", "String", false, 0)
-                    propertyPrimitiveType("ref", "String", false, 1)
+                    propertyPrimitiveType("id", "String", false)
+                    propertyPrimitiveType("ref", "String", false)
                 }
             }
         }
