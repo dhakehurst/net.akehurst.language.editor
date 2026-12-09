@@ -134,6 +134,8 @@ tasks.named<Test>("jvmTest") {
     useJUnitPlatform()
     // several modules have no JVM tests; Gradle 9 fails jvmTest by default when none are discovered
     failOnNoDiscoveredTests = false
+    // some tests parse large sentences (e.g. 40,000 lines in test_LanguageServiceByJvmThread_parallelParse); the default 512m is not enough
+    maxHeapSize = "2g"
     filter {
         isFailOnNoMatchingTests = false
     }
