@@ -137,6 +137,9 @@ class test_AglWorkerAbstract {
         """.trimIndent()
         sut.receive(port, MessageProcessorCreate(EndPointIdentity(editorId, sessionId), requestId, languageId, grammarStr, null, null, null, EditorOptionsDefault()))
 
+        // the rule set number comes from a counter shared by every rule set made in this JVM, so it depends on what ran before
+        val ruleSetNumber = (sut.sent.firstOrNull() as? MessageProcessorCreateResponse)?.scannerMatchables?.firstOrNull()?.ruleSetNumber ?: -1
+
         assertEquals(
             listOf<Any>(
                 MessageProcessorCreateResponse(
@@ -145,7 +148,7 @@ class test_AglWorkerAbstract {
                     MessageResponseStatus.SUCCESS, "OK",
                     emptyList(),
                     listOf(
-                        Matchable(2, 1, "'a'", UnescapedLiteral("a"), MatchableKind.LITERAL)
+                        Matchable(ruleSetNumber, 1, "'a'", UnescapedLiteral("a"), MatchableKind.LITERAL)
                     )
                 )
             ),

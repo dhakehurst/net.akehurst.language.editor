@@ -109,7 +109,7 @@ class test_AglComposeViewer_styleAfterText {
 
     @Test
     fun directExecution_text_then_style() {
-        val viewerState = CodeViewerStateHolder(defaultTextStyle = SpanStyle(color = Color.Black))
+        val viewerState = CodeViewerStateHolder()
         val viewer = createViewer(LanguageServiceDirectExecution(logFunction), viewerState)
 
         viewer.text = TEXT
@@ -122,7 +122,7 @@ class test_AglComposeViewer_styleAfterText {
 
     @Test
     fun directExecution_style_then_text() {
-        val viewerState = CodeViewerStateHolder(defaultTextStyle = SpanStyle(color = Color.Black))
+        val viewerState = CodeViewerStateHolder()
         val viewer = createViewer(LanguageServiceDirectExecution(logFunction), viewerState)
 
         viewer.editorSpecificStyleStr = StyleString(style("red"))
@@ -132,7 +132,7 @@ class test_AglComposeViewer_styleAfterText {
 
     @Test
     fun directExecution_text_then_style_changed_repeatedly() {
-        val viewerState = CodeViewerStateHolder(defaultTextStyle = SpanStyle(color = Color.Black))
+        val viewerState = CodeViewerStateHolder()
         val viewer = createViewer(LanguageServiceDirectExecution(logFunction), viewerState)
 
         viewer.text = TEXT
@@ -146,7 +146,7 @@ class test_AglComposeViewer_styleAfterText {
 
     @Test
     fun byCoroutine_text_then_style() = runTest {
-        val viewerState = CodeViewerStateHolder(defaultTextStyle = SpanStyle(color = Color.Black))
+        val viewerState = CodeViewerStateHolder()
         val viewer = createViewer(LanguageServiceByCoroutine(this, logFunction), viewerState)
 
         viewer.text = TEXT
@@ -160,7 +160,7 @@ class test_AglComposeViewer_styleAfterText {
 
     @Test
     fun byCoroutine_text_then_style_changed_repeatedly() = runTest {
-        val viewerState = CodeViewerStateHolder(defaultTextStyle = SpanStyle(color = Color.Black))
+        val viewerState = CodeViewerStateHolder()
         val viewer = createViewer(LanguageServiceByCoroutine(this, logFunction), viewerState)
 
         viewer.text = TEXT

@@ -710,7 +710,11 @@ object AglWorkerSerialisation {
                        parameter(setOf(),"streamLagWarningLimit", "Integer", false)
                        // not serialised, the language service gives each request its own ParseInterrupt
                        parameter(setOf(),"interrupt", "ParseInterrupt", true)
+                       parameter(setOf(),"errorRecoveryMaxRepairs", "Integer", false)
+                       parameter(setOf(),"errorRecoveryTokens", "Integer", false)
                     }
+                    propertyOf(setOf(VAR, REF, STR), "errorRecoveryMaxRepairs", "Integer", false)
+                    propertyOf(setOf(VAR, REF, STR), "errorRecoveryTokens", "Integer", false)
                     propertyOf(setOf(VAR, REF, STR), "reverseFindWordStartRegex", "String", true)
                     propertyOf(setOf(VAR, REF, STR), "reverseFindWordStartBySkipRules", "Boolean", false)
                     propertyOf(setOf(VAR, REF, STR), "expectedAtFromAllTokenStarts", "Boolean", false)
@@ -781,6 +785,7 @@ object AglWorkerSerialisation {
                        parameter(setOf(),"path", "List", false)
                        parameter(setOf(),"showOptionalItems", "Boolean", false)
                        parameter(setOf(),"provideValuesForPatternTerminals", "Boolean", false)
+                       parameter(setOf(),"omitLiteralsAlreadyAfterPosition", "Boolean", false)
                        parameter(setOf(),"other", "Map", false)
                        parameter(setOf(),"ruleDepth", "Map", false)
                        parameter(setOf(),"sentenceAsm", "Any", true)
@@ -803,6 +808,7 @@ object AglWorkerSerialisation {
                     }
                     propertyOf(setOf(VAR, REF, STR), "provideValuesForPatternTerminals", "Boolean", false)
                     propertyOf(setOf(VAR, REF, STR), "showOptionalItems", "Boolean", false)
+                    propertyOf(setOf(VAR, REF, STR), "omitLiteralsAlreadyAfterPosition", "Boolean", false)
                 }
                 data("FormatOptionsDefault") {
                     typeParameters("SelfType")
