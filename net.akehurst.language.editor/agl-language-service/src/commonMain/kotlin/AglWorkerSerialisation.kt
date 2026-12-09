@@ -980,8 +980,9 @@ object AglWorkerSerialisation {
                     propertyOf(setOf(VAR, REF, STR), "syntaxAnalysisAsm", "Boolean", false)
                 }
             }
-            namespace("net.akehurst.language.agl.syntaxAnalyser", imports = mutableListOf("std")) {
+            namespace("net.akehurst.language.agl.syntaxAnalyser", imports = mutableListOf("std", "net.akehurst.language.api.syntaxAnalyser")) {
                 data("LocationMapDefault") {
+                    supertype("LocationMap")
                     constructor_ {  }
                 }
             }
