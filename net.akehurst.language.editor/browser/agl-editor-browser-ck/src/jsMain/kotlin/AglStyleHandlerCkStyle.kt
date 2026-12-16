@@ -45,24 +45,24 @@ class AglStyleHandlerCkStyle(
     override fun updateEditorStyles(editorStyles: List<CkStyle>, sr: AglStyleRule) {
         val attribs = sr.declaration.values.associate { oldStyle ->
             when (oldStyle.name) {
-                "foreground" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_FORE_COLOUR, oldStyle.value)
-                "background" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_BACK_COLOUR, oldStyle.value)
-                "text-decoration" -> when (oldStyle.value) {
+                "foreground" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_FORE_COLOUR, oldStyle.value.unescaped)
+                "background" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_BACK_COLOUR, oldStyle.value.unescaped)
+                "text-decoration" -> when (oldStyle.value.unescaped) {
                     "underline" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_UNDERLINE, true)
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
 
-                "font-style" -> when (oldStyle.value) {
+                "font-style" -> when (oldStyle.value.unescaped) {
                     "normal" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_ITALIC, false)
                     "italic" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_ITALIC, true)
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
-                "font-weight" -> when (oldStyle.value) {
+                "font-weight" -> when (oldStyle.value.unescaped) {
                     "bold" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_BOLD, true)
                     "normal" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_BOLD, false)
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
-                else -> Pair(oldStyle.name, oldStyle.value)
+                else -> Pair(oldStyle.name, oldStyle.value.unescaped)
             }
         }
         editorStyles.forEach {

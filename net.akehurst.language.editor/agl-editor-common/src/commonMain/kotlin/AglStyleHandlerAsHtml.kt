@@ -94,21 +94,21 @@ class AglStyleHandlerAsHtml(
         var mergedIsItalic: Boolean? = null
         sr.declaration.values.forEach { oldStyle ->
             when (oldStyle.name) {
-                "foreground" -> mergedCss["color"] = oldStyle.value
-                "background" -> mergedCss["background-color"] = oldStyle.value
-                "font-style" -> when (oldStyle.value) {
+                "foreground" -> mergedCss["color"] = oldStyle.value.unescaped
+                "background" -> mergedCss["background-color"] = oldStyle.value.unescaped
+                "font-style" -> when (oldStyle.value.unescaped) {
                     "italic" -> mergedIsItalic = true
                     "normal" -> mergedIsItalic = false
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
 
-                "font-weight" -> when (oldStyle.value) {
+                "font-weight" -> when (oldStyle.value.unescaped) {
                     "bold" -> mergedIsBold = true
                     "normal" -> mergedIsBold = false
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
 
-                else -> Pair(oldStyle.name, oldStyle.value)
+                else -> Pair(oldStyle.name, oldStyle.value.unescaped)
             }
         }
         //val css = mergedCss.map { (k, v) -> "$k:$v;" }.joinToString(separator = "")

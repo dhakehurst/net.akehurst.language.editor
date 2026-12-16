@@ -745,6 +745,8 @@ object AglWorkerSerialisation {
                     constructor_ {
                        parameter(setOf(),"enabled", "Boolean", false)
                        parameter(setOf(),"streaming", "Boolean", false)
+                       // not serialised: an ASM object of the sender cannot be shared with the worker
+                       parameter(setOf(),"addToAsm", "Any", true)
                     }
                     propertyOf(setOf(VAR, REF, STR), "enabled", "Boolean", false)
                     propertyOf(setOf(VAR, REF, STR), "streaming", "Boolean", false)

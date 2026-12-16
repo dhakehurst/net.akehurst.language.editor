@@ -212,15 +212,15 @@ internal class AglEditorCodeMirror<AsmType : Any, ContextType : Any>(
             val css = objectJS {}
             for (oldStyle in r.declaration.values) {
                 val style = when (oldStyle.name) {
-                    "foreground" -> Pair("color", oldStyle.value)
-                    "background" -> Pair("background-color", oldStyle.value)
-                    "font-style" -> when (oldStyle.value) {
-                        "bold" -> Pair("font-weight", oldStyle.value)
-                        "italic" -> Pair("font-style", oldStyle.value)
-                        else -> Pair(oldStyle.name, oldStyle.value)
+                    "foreground" -> Pair("color", oldStyle.value.unescaped)
+                    "background" -> Pair("background-color", oldStyle.value.unescaped)
+                    "font-style" -> when (oldStyle.value.unescaped) {
+                        "bold" -> Pair("font-weight", oldStyle.value.unescaped)
+                        "italic" -> Pair("font-style", oldStyle.value.unescaped)
+                        else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                     }
 
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
                 (css as Any).set(style.first, style.second)
             }

@@ -57,19 +57,19 @@ open class AglStyleHandlerCssClass(
         val cssClasses = listOf(languageCssClassStyle) + editorStyles
         val declarations = LinkedHashMap(sr.declaration.values.associate { oldStyle ->
             when (oldStyle.name) {
-                "foreground" -> Pair("color", oldStyle.value)
-                "background" -> Pair("background-color", oldStyle.value)
-                "font-style" -> when (oldStyle.value) {
-                    "italic" -> Pair("font-style", oldStyle.value)
-                    "normal" -> Pair("font-style", oldStyle.value)
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                "foreground" -> Pair("color", oldStyle.value.unescaped)
+                "background" -> Pair("background-color", oldStyle.value.unescaped)
+                "font-style" -> when (oldStyle.value.unescaped) {
+                    "italic" -> Pair("font-style", oldStyle.value.unescaped)
+                    "normal" -> Pair("font-style", oldStyle.value.unescaped)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
-                "font-weight" -> when (oldStyle.value) {
-                    "bold" -> Pair("font-weight", oldStyle.value)
-                    "normal" -> Pair("font-weight", oldStyle.value)
-                    else -> Pair(oldStyle.name, oldStyle.value)
+                "font-weight" -> when (oldStyle.value.unescaped) {
+                    "bold" -> Pair("font-weight", oldStyle.value.unescaped)
+                    "normal" -> Pair("font-weight", oldStyle.value.unescaped)
+                    else -> Pair(oldStyle.name, oldStyle.value.unescaped)
                 }
-                else -> Pair(oldStyle.name, oldStyle.value)
+                else -> Pair(oldStyle.name, oldStyle.value.unescaped)
             }
         })
         _mappedCss = _mappedCss + "\n" + AglStyleHandlerCssClass.toCss(cssClasses, declarations)

@@ -55,22 +55,22 @@ class AglStyleHandlerComposeStyle(
         var textDecoration: TextDecoration? = null
         sr.declaration.values.forEach { oldStyle ->
             when (oldStyle.name) {
-                "foreground" -> foreground = oldStyle.value.toComposeColor()
-                "background" -> background = oldStyle.value.toComposeColor()
-                "text-decoration" -> when (oldStyle.value) {
+                "foreground" -> foreground = oldStyle.value.unescaped.toComposeColor()
+                "background" -> background = oldStyle.value.unescaped.toComposeColor()
+                "text-decoration" -> when (oldStyle.value.unescaped) {
                     "underline" -> textDecoration = TextDecoration.Underline
                     "line-through" -> textDecoration = TextDecoration.LineThrough
                     "none" -> textDecoration = TextDecoration.None
                     else -> Unit
                 }
 
-                "font-style" -> when (oldStyle.value) {
+                "font-style" -> when (oldStyle.value.unescaped) {
                     "normal" -> fontStyle = FontStyle.Normal
                     "italic" -> fontStyle = FontStyle.Italic
                     else -> Unit
                 }
 
-                "font-weight" -> when (oldStyle.value) {
+                "font-weight" -> when (oldStyle.value.unescaped) {
                     "bold" -> fontWeight = FontWeight.Bold
                     "normal" -> fontWeight = FontWeight.Normal
                     else -> Unit
