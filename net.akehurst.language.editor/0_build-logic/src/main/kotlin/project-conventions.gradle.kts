@@ -25,7 +25,6 @@ plugins {
     alias(libs.plugins.buildconfig)
     alias(libs.plugins.exportPublic)
     alias(libs.plugins.reflect)
-    signing
     alias(libs.plugins.vanniktech.maven.publish)
 }
 val kotlin_languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4
@@ -150,27 +149,11 @@ tasks.named<Test>("jvmTest") {
     }
 }
 
-val sonatype_pwd = null/*creds.forKey("SONATYPE_PASSWORD")*/
-    ?: getProjectProperty("SONATYPE_PASSWORD")
-    ?: error("Must set project property with Sonatype Password (-P SONATYPE_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
-project.ext.set("signing.password", sonatype_pwd)
-
-signing {
-    setRequired({ gradle.taskGraph.hasTask("uploadArchives") })
-    useGpgCmd()
-    val publishing = project.properties["publishing"] as PublishingExtension
-    sign(publishing.publications)
-}
-val signTasks = tasks.matching { it.name.matches(Regex("sign(.)+")) }.toTypedArray()
-tasks.forEach {
-    when {
-        it.name.matches(Regex("publish(.)+")) -> {
-            it.mustRunAfter(*signTasks)
-        }
-    }
-}
-
 mavenPublishing {
+    // vanniktech signs every publication. Signing is only required for non-SNAPSHOT versions;
+    // the key is given as the Gradle properties signingInMemoryKey / signingInMemoryKeyPassword
+    // (or env ORG_GRADLE_PROJECT_signingInMemoryKey...). With a SNAPSHOT version and no key,
+    // the sign tasks are skipped, so publishToMavenLocal needs no key.
     signAllPublications()
     publishToMavenCentral(automaticRelease = false)
 
