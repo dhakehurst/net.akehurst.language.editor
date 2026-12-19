@@ -620,6 +620,7 @@ object AglWorkerSerialisation {
                     "net.akehurst.language.api.syntaxAnalyser"
                 )
             ) {
+                enum("ResolvedReferenceHandling", listOf("RESOLVE_AGAIN", "SKIP_RESOLVED", "SKIP_RESOLVED_IN_OBJECTS"))
                 value("LanguageIdentity") {
                     supertype("PublicValueType")
                     constructor_ {
@@ -764,6 +765,7 @@ object AglWorkerSerialisation {
                        parameter(setOf(),"checkReferences", "Boolean", false)
                        parameter(setOf(),"resolveReferences", "Boolean", false)
                        parameter(setOf(),"other", "Map", false)
+                       parameter(setOf(),"resolvedReferenceHandling", "ResolvedReferenceHandling", false)
                     }
                     propertyOf(setOf(VAR, REF, STR), "buildScope", "Boolean", false)
                     propertyOf(setOf(VAR, REF, STR), "checkReferences", "Boolean", false)
@@ -777,6 +779,7 @@ object AglWorkerSerialisation {
                     }
                     propertyOf(setOf(VAR, REF, STR), "replaceIfItemAlreadyExistsInScope", "Boolean", false)
                     propertyOf(setOf(VAR, REF, STR), "resolveReferences", "Boolean", false)
+                    propertyOf(setOf(VAR, REF, STR), "resolvedReferenceHandling", "ResolvedReferenceHandling", false)
                 }
                 data("CompletionProviderOptionsDefault") {
                     typeParameters("ContextType")

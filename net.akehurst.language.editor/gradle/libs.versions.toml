@@ -10,7 +10,7 @@ vanniktech = "0.37.0"
 
 nal-agl = "4.2.4.10-SNAPSHOT"
 nak-compose-code-editor = "2.4.10-SNAPSHOT"
-nak-kserialisation = "2.4.0"
+nak-kserialisation = "2.4.10-SNAPSHOT"
 nak-kotlinx = "2.4.10-SNAPSHOT"
 
 kotlinx-coroutines = "1.11.0"
