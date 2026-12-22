@@ -93,9 +93,9 @@ abstract class AglStyleHandlerAbstract<EditorStyleType : EditorStyle>(
 
     private fun addSelector(sel: AglStyleSelector, editorStyle: EditorStyleType) {
         when {
-            sel.value == AglStyleDomainDefault.NO_STYLE_ID.value -> _baseStyles.add(editorStyle)
-            sel.value == AglStyleDomainDefault.KEYWORD_STYLE_ID.value -> _metaStyles.add(Pair(KEYWORD_REGEX, editorStyle))
-            sel.kind == AglStyleSelectorKind.SPECIAL -> Unit // unknown special selector, styles nothing
+            sel.isSpecial(AglStyleDomainDefault.NO_STYLE_ID) -> _baseStyles.add(editorStyle)
+            sel.isSpecial(AglStyleDomainDefault.KEYWORD_STYLE_ID) -> _metaStyles.add(Pair(KEYWORD_REGEX, editorStyle))
+            sel is AglStyleSpecialSelector -> Unit // unknown special selector, styles nothing
             else -> _selectorToEditorStyles.getOrPut(sel.matchTag) { mutableListOf() }.add(editorStyle)
         }
     }
@@ -133,7 +133,7 @@ abstract class AglStyleHandlerAbstract<EditorStyleType : EditorStyle>(
      * the editor style of the first rule with the given selector, or a new (unstyled) editor style
      */
     override fun convert(selector: AglStyleSelector): EditorStyleType = when {
-        selector.value == AglStyleDomainDefault.NO_STYLE_ID.value -> _baseStyles.firstOrNull() ?: EDITOR_NO_STYLE
+        selector.isSpecial(AglStyleDomainDefault.NO_STYLE_ID) -> _baseStyles.firstOrNull() ?: EDITOR_NO_STYLE
         else -> _selectorToEditorStyles[selector.matchTag]?.firstOrNull() ?: let {
             val editorStyle = createEditorStyleType(EditorStyleIdentity(_stylePrefix + this._nextEditorStyleNum))
             _ruleOrder[editorStyle] = this._nextEditorStyleNum
@@ -172,3 +172,7 @@ abstract class AglStyleHandlerAbstract<EditorStyleType : EditorStyle>(
     }
 
 }
+
+/** a special selector (such as \$nostyle) is matched by its text, selectors are not compared by value */
+private fun AglStyleSelector.isSpecial(special: AglStyleSpecialSelector): Boolean =
+    this is AglStyleSpecialSelector && this.value == special.value

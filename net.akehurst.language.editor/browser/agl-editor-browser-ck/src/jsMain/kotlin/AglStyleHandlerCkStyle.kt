@@ -43,7 +43,7 @@ class AglStyleHandlerCkStyle(
     override fun createEditorStyleType(identity: EditorStyleIdentity) = CkStyle(identity)
 
     override fun updateEditorStyles(editorStyles: List<CkStyle>, sr: AglStyleRule) {
-        val attribs = sr.declaration.values.associate { oldStyle ->
+        val attribs = sr.declaration.associate { oldStyle ->
             when (oldStyle.name) {
                 "foreground" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_FORE_COLOUR, oldStyle.value.unescaped)
                 "background" -> Pair(CkEditorHelper.ATTRIBUTE_NAME_STYLE_FONT_BACK_COLOUR, oldStyle.value.unescaped)

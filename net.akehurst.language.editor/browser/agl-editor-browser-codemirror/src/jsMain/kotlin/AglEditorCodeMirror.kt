@@ -210,7 +210,7 @@ internal class AglEditorCodeMirror<AsmType : Any, ContextType : Any>(
                 else -> error("Subtype not handled")
             }
             val css = objectJS {}
-            for (oldStyle in r.declaration.values) {
+            for (oldStyle in r.declaration) {
                 val style = when (oldStyle.name) {
                     "foreground" -> Pair("color", oldStyle.value.unescaped)
                     "background" -> Pair("background-color", oldStyle.value.unescaped)

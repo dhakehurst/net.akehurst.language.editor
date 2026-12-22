@@ -92,7 +92,7 @@ class AglStyleHandlerAsHtml(
         val mergedCss = mutableMapOf<String, String>()
         var mergedIsBold: Boolean? = null
         var mergedIsItalic: Boolean? = null
-        sr.declaration.values.forEach { oldStyle ->
+        sr.declaration.forEach { oldStyle ->
             when (oldStyle.name) {
                 "foreground" -> mergedCss["color"] = oldStyle.value.unescaped
                 "background" -> mergedCss["background-color"] = oldStyle.value.unescaped

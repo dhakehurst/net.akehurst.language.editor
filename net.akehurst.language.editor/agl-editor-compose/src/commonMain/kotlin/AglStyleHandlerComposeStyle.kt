@@ -53,7 +53,7 @@ class AglStyleHandlerComposeStyle(
         var fontWeight: FontWeight? = null
         var fontStyle: FontStyle? = null
         var textDecoration: TextDecoration? = null
-        sr.declaration.values.forEach { oldStyle ->
+        sr.declaration.forEach { oldStyle ->
             when (oldStyle.name) {
                 "foreground" -> foreground = oldStyle.value.unescaped.toComposeColor()
                 "background" -> background = oldStyle.value.unescaped.toComposeColor()

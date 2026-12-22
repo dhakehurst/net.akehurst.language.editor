@@ -55,7 +55,7 @@ open class AglStyleHandlerCssClass(
 
     override fun updateEditorStyles(editorStyles: List<CssClassStyle>, sr: AglStyleRule) {
         val cssClasses = listOf(languageCssClassStyle) + editorStyles
-        val declarations = LinkedHashMap(sr.declaration.values.associate { oldStyle ->
+        val declarations = LinkedHashMap(sr.declaration.associate { oldStyle ->
             when (oldStyle.name) {
                 "foreground" -> Pair("color", oldStyle.value.unescaped)
                 "background" -> Pair("background-color", oldStyle.value.unescaped)
