@@ -15,7 +15,7 @@
 10. Two forms of grammar composition, extension and embedding
 11. Maturity:
  - Current Implementation is 5 years in development, though its based on previous work that goes back 15 years.
- - used in 1 research project, 1 customer prototype project, in itemis YMV product.
+ - used in 1 research project, 1 customer prototype project, 1 product.
 12. Future Plans:
  - Formatter
  - Performance improvements
