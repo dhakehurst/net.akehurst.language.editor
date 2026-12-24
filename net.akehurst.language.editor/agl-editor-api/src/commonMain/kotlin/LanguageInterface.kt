@@ -2,7 +2,7 @@ package net.akehurst.language.editor.api
 
 import net.akehurst.kotlinx.logging.api.LogFunction
 import net.akehurst.language.api.processor.*
-import net.akehurst.language.base.api.PublicValueType
+import net.akehurst.kotlinx.utils.PublicValueType
 import net.akehurst.language.issues.api.LanguageIssue
 import net.akehurst.language.scanner.api.Matchable
 import net.akehurst.language.style.api.AglStyleDomain
