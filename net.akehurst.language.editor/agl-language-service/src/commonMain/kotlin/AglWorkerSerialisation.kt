@@ -569,20 +569,34 @@ object AglWorkerSerialisation {
                     propertyOf(setOf(VAL, REF, STR), "sentenceIdentity", "Any", false)
                 }
             }
-            namespace("net.akehurst.language.issues.api", listOf("std", "net.akehurst.language.sentence.api")) {
-                enum("LanguageIssueKind", listOf("ERROR", "WARNING", "INFORMATION"))
+            // LanguageIssueKind is a typealias of the kotlinx IssueKind; code is a kotlinx IssueCode (both may be absent)
+            namespace("net.akehurst.kotlinx.issues.api", listOf("std", "net.akehurst.language.base.api")) {
+                enum("IssueKind", listOf("ERROR", "WARNING", "INFORMATION"))
+                value("IssueCode") {
+                    supertype("PublicValueType")
+                    constructor_ {
+                       parameter(setOf(),"value", "String", false)
+                    }
+                    propertyOf(setOf(VAL, REF, STR), "value", "String", false)
+                }
+            }
+            namespace("net.akehurst.language.issues.api", listOf("std", "net.akehurst.language.sentence.api", "net.akehurst.kotlinx.issues.api")) {
                 enum("LanguageProcessorPhase", listOf("GRAMMAR", "SCAN", "PARSE", "SYNTAX_ANALYSIS", "SEMANTIC_ANALYSIS", "INTERPRET", "GENERATE", "FORMAT", "ALL"))
                 data("LanguageIssue") {
 
                     constructor_ {
-                       parameter(setOf(),"kind", "LanguageIssueKind", false)
+                       parameter(setOf(),"kind", "IssueKind", false)
                        parameter(setOf(),"phase", "LanguageProcessorPhase", false)
                        parameter(setOf(),"location", "InputLocation", false)
+                       parameter(setOf(),"code", "IssueCode", true)
                        parameter(setOf(),"message", "String", false)
+                       parameter(setOf(),"hint", "String", true)
                        parameter(setOf(),"data", "Any", false)
                     }
+                    propertyOf(setOf(VAL, REF, STR), "code", "IssueCode", true)
                     propertyOf(setOf(VAL, REF, STR), "data", "Any", false)
-                    propertyOf(setOf(VAL, REF, STR), "kind", "LanguageIssueKind", false)
+                    propertyOf(setOf(VAL, REF, STR), "hint", "String", true)
+                    propertyOf(setOf(VAL, REF, STR), "kind", "IssueKind", false)
                     propertyOf(setOf(VAL, CMP, STR), "location", "InputLocation", false)
                     propertyOf(setOf(VAL, REF, STR), "message", "String", false)
                     propertyOf(setOf(VAL, REF, STR), "phase", "LanguageProcessorPhase", false)
@@ -736,6 +750,7 @@ object AglWorkerSerialisation {
                     "std",
                     "net.akehurst.language.api.syntaxAnalyser",
                     "net.akehurst.language.issues.api",
+                    "net.akehurst.kotlinx.issues.api",
                     "net.akehurst.language.scanner.api",
                     "net.akehurst.language.parser.api"
                 )
@@ -761,7 +776,7 @@ object AglWorkerSerialisation {
                        parameter(setOf(),"sentenceContext", "ContextType", false)
                        parameter(setOf(),"buildScope", "Boolean", false)
                        parameter(setOf(),"replaceIfItemAlreadyExistsInScope", "Boolean", false)
-                       parameter(setOf(),"ifItemAlreadyExistsInScopeIssueKind", "LanguageIssueKind", false)
+                       parameter(setOf(),"ifItemAlreadyExistsInScopeIssueKind", "IssueKind", false)
                        parameter(setOf(),"checkReferences", "Boolean", false)
                        parameter(setOf(),"resolveReferences", "Boolean", false)
                        parameter(setOf(),"other", "Map", false)
@@ -771,7 +786,7 @@ object AglWorkerSerialisation {
                     propertyOf(setOf(VAR, REF, STR), "checkReferences", "Boolean", false)
                     propertyOf(setOf(VAR, CMP, STR), "sentenceContext", "ContextType", false)
                     propertyOf(setOf(VAR, REF, STR), "enabled", "Boolean", false)
-                    propertyOf(setOf(VAR, REF, STR), "ifItemAlreadyExistsInScopeIssueKind", "LanguageIssueKind", false)
+                    propertyOf(setOf(VAR, REF, STR), "ifItemAlreadyExistsInScopeIssueKind", "IssueKind", false)
                     propertyOf(setOf(VAR, CMP, STR), "locationMap", "LocationMap", false)
                     propertyOf(setOf(VAR, REF, STR), "other", "Map", false) {
                         typeArgument("String")

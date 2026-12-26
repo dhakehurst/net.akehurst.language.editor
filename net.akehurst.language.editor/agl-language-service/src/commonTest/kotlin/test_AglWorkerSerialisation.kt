@@ -34,6 +34,7 @@ import net.akehurst.language.editor.language.service.AglWorkerSerialisation
 import net.akehurst.language.editor.language.service.messages.*
 import net.akehurst.language.grammar.api.GrammarDomain
 import net.akehurst.language.grammar.processor.contextFromGrammar
+import net.akehurst.kotlinx.issues.api.IssueCode
 import net.akehurst.language.issues.api.LanguageIssue
 import net.akehurst.language.issues.api.LanguageIssueKind
 import net.akehurst.language.issues.api.LanguageProcessorPhase
@@ -321,8 +322,17 @@ class test_AglWorkerSerialisation {
                     LanguageIssueKind.ERROR,
                     LanguageProcessorPhase.PARSE,
                     InputLocation(0, 1, 1, 1, null),
+                    IssueCode("PRS-001"),
                     "error",
+                    "Possible fix: insert ';'",
                     emptySet<String>()
+                ),
+                LanguageIssue(
+                    LanguageIssueKind.WARNING,
+                    LanguageProcessorPhase.SEMANTIC_ANALYSIS,
+                    null,
+                    null,
+                    "warning without code or hint"
                 )
             ),
             emptyList(),
@@ -551,7 +561,7 @@ class test_AglWorkerSerialisation {
             MessageResponseStatus.FAILURE,
             "Error",
             listOf(
-                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1,null), "error", emptySet<String>())
+                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1,null), null, "error", data = emptySet<String>())
             ),
             null
         )
@@ -611,7 +621,7 @@ class test_AglWorkerSerialisation {
             MessageResponseStatus.FAILURE,
             "Error",
             listOf(
-                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.SYNTAX_ANALYSIS, InputLocation(0, 1, 1, 1,null), "error", null)
+                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.SYNTAX_ANALYSIS, InputLocation(0, 1, 1, 1,null), null, "error")
             ),
             null
         )
@@ -678,7 +688,7 @@ class test_AglWorkerSerialisation {
             MessageResponseStatus.FAILURE,
             "Error",
             listOf(
-                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.SEMANTIC_ANALYSIS, InputLocation(0, 1, 1, 1,null), "error")
+                LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.SEMANTIC_ANALYSIS, InputLocation(0, 1, 1, 1,null), null, "error")
             ),
             null
         )

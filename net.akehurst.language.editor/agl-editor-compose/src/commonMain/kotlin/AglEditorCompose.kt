@@ -39,6 +39,7 @@ import net.akehurst.language.api.processor.LanguageIdentity
 import net.akehurst.language.api.processor.ProcessOptions
 import net.akehurst.language.editor.api.*
 import net.akehurst.language.editor.common.AglEditorAbstract
+import net.akehurst.language.editor.common.issueDisplayText
 import net.akehurst.language.issues.api.LanguageIssue
 import net.akehurst.language.issues.api.LanguageIssueKind
 
@@ -132,7 +133,7 @@ class AglEditorCompose<AsmType : Any, ContextType : Any>(
     //TODO: add setter! - currently cannot 'set' annotatedString in TextFieldState
     val styledText get() = composeViewer.annotatedText
 
-    var errorMessageProvider = { issue: LanguageIssue -> issue.message }
+    var errorMessageProvider = { issue: LanguageIssue -> issueDisplayText(issue) }
     var errorMarkerColorProvider = { issue: LanguageIssue -> when(issue.kind) {
         LanguageIssueKind.INFORMATION -> Color.Blue
         LanguageIssueKind.WARNING -> EditorIcons.ORANGE

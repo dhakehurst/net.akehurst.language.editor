@@ -309,7 +309,7 @@ private class AglEditorMonaco<AsmType : Any, ContextType : Any>(
                     startColumn = issue.location?.column ?: 0
                     endLineNumber = issue.location?.line ?: 0
                     endColumn = issue.location?.column ?: 0
-                    this.message = errMsg
+                    this.message = issueDisplayText(issue, errMsg)
                     source = null
                 }
             } else {

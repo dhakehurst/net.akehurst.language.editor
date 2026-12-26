@@ -352,7 +352,7 @@ internal class AglEditorCodeMirror<AsmType : Any, ContextType : Any>(
                     LanguageIssueKind.WARNING -> codemirror.lint.SeverityKind.warning
                     LanguageIssueKind.INFORMATION -> codemirror.lint.SeverityKind.info
                 },
-                message = errMsg
+                message = issueDisplayText(issue, errMsg)
             )
         }
         displayErrorMarkers(editorMarkers)

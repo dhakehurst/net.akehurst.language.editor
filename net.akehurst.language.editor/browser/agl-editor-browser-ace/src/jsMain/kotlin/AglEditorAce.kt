@@ -272,7 +272,7 @@ private class AglEditorAce<AsmType : Any, ContextType : Any>(
                 objectJSTyped<AceAnnotation> {
                     row = issue.location?.let { it.line - 1 } ?: 0
                     column = aceColumn
-                    text = errMsg //issue.message
+                    text = issueDisplayText(issue, errMsg)
                     type = errType
                     raw = null
                 }

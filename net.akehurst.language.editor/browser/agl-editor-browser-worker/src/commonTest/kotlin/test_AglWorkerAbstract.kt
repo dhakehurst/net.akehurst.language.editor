@@ -33,6 +33,7 @@ import net.akehurst.language.editor.common.EditorOptionsDefault
 import net.akehurst.language.editor.language.service.messages.*
 import net.akehurst.language.grammar.api.GrammarDomain
 import net.akehurst.language.issues.api.LanguageIssue
+import net.akehurst.language.parsermessages.ParserIssues
 import net.akehurst.language.issues.api.LanguageIssueKind
 import net.akehurst.language.issues.api.LanguageProcessorPhase
 import net.akehurst.language.regex.api.UnescapedLiteral
@@ -174,8 +175,9 @@ class test_AglWorkerAbstract {
                             LanguageIssueKind.ERROR,
                             LanguageProcessorPhase.PARSE,
                             InputLocation(0, 1, 1, 1, null),
+                            ParserIssues.PRS_001_PARSE_FAILED.code,
                             "Failed to match {<GOAL>} at: ^garbage",
-                            setOf("'#'", "<EOT>", "'namespace'")
+                            data = setOf("'#'", "<EOT>", "'namespace'")
                         )
                     ), emptyList()
                 )
@@ -209,7 +211,7 @@ class test_AglWorkerAbstract {
                 MessageParseResult(EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.RECEIVED, "Start", emptyList(), null),
                 MessageParseResult(
                     EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.FAILURE, "Parse Failed", listOf(
-                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at end of text: ^", setOf("'a'"))
+                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), ParserIssues.PRS_001_PARSE_FAILED.code, "Failed to match {<GOAL>} at end of text: ^", data = setOf("'a'"))
                     ), null
                 )
             ), sut.sent
@@ -632,7 +634,7 @@ class test_AglWorkerAbstract {
                 MessageParseResult(EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.RECEIVED, "Start", emptyList(), null),
                 MessageParseResult(
                     EndPointIdentity(editorId, sessionId), requestId, MessageResponseStatus.FAILURE, "Parse Failed", listOf(
-                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), "Failed to match {<GOAL>} at end of text: ^", setOf("'a'"))
+                        LanguageIssue(LanguageIssueKind.ERROR, LanguageProcessorPhase.PARSE, InputLocation(0, 1, 1, 1, null), ParserIssues.PRS_001_PARSE_FAILED.code, "Failed to match {<GOAL>} at end of text: ^", data = setOf("'a'"))
                     ), null
                 )
             ), sut.sent
